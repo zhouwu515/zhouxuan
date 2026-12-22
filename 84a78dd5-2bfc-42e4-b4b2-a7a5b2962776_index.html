@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小单英文详情页起草台</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+    font-size: 14px;
+  }
+  header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 16px 24px;
+  }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+  header p { margin: 6px 0 0; font-size: 12px; color: #b9cde3; }
+  .wrap {
+    display: flex;
+    gap: 16px;
+    padding: 16px 24px 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .col-left { flex: 1 1 380px; min-width: 320px; }
+  .col-right { flex: 1 1 420px; min-width: 320px; }
+  .card {
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #1e3a5f;
+    border-left: 3px solid #2f6fb5;
+    padding-left: 8px;
+  }
+  label { display: block; margin-bottom: 4px; font-size: 13px; color: #374151; }
+  label span { color: #9aa5b1; font-size: 12px; }
+  input[type=text], textarea {
+    width: 100%;
+    border: 1px solid #cfd8e3;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    margin-bottom: 12px;
+    background: #fdfefe;
+  }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: #2f6fb5; }
+  textarea { resize: vertical; min-height: 76px; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  button {
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-main { background: #2f6fb5; color: #fff; }
+  .btn-main:hover { background: #245a95; }
+  .btn-sub { background: #eef2f7; color: #245a95; border: 1px solid #cfd8e3; }
+  .btn-sub:hover { background: #e2e9f2; }
+  .btn-line { background: #fff; color: #374151; border: 1px solid #cfd8e3; }
+  .btn-line:hover { background: #f6f8fa; }
+  #out {
+    width: 100%;
+    min-height: 430px;
+    border: 1px solid #cfd8e3;
+    border-radius: 4px;
+    padding: 12px;
+    font-family: "Times New Roman", Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    background: #fbfcfd;
+    color: #111827;
+  }
+  .note { font-size: 12px; color: #a15c00; background: #fff8e6; border: 1px solid #ffe0a3; border-radius: 4px; padding: 8px; margin-top: 10px; display: none; }
+  .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border-bottom: 1px solid #e5e9ef; padding: 8px 6px; text-align: left; vertical-align: middle; }
+  th { background: #f7f9fb; color: #5b6673; font-weight: normal; font-size: 12px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; white-space: nowrap; }
+  .tag-draft { background: #eef2f7; color: #5b6673; }
+  .tag-sent { background: #e3f5ea; color: #1f7a45; }
+  .tag-back { background: #fdeaea; color: #b3261e; }
+  .mini { font-size: 11.5px; padding: 4px 7px; }
+  .empty { text-align: center; color: #9aa5b1; padding: 18px 0; font-size: 12.5px; }
+  .hint { font-size: 12px; color: #7b8794; margin: 8px 0 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>小单英文详情页起草台</h1>
+  <p>录入中文商品参数 → 生成英文草稿 → 预览复制 → 跟进稿件状态</p>
+</header>
+
+<div class="wrap">
+
+  <div class="col-left">
+    <div class="card">
+      <h2>一、录入商品中文参数</h2>
+
+      <label>品名 <span>（例：帆布双肩包）</span></label>
+      <input type="text" id="f-item" placeholder="帆布双肩包">
+
+      <div class="row">
+        <div>
+          <label>规格 <span>（长×宽×高）</span></label>
+          <input type="text" id="f-spec" placeholder="30×15×45cm">
+        </div>
+        <div>
+          <label>起订量</label>
+          <input type="text" id="f-moq" placeholder="50 pcs">
+        </div>
+      </div>
+
+      <label>材质 <span>（例：帆布、真皮、涤纶）</span></label>
+      <input type="text" id="f-material" placeholder="加厚帆布">
+
+      <label>卖点 <span>（一行一条，2–5 条）</span></label>
+      <textarea id="f-selling" placeholder="加厚帆布，防水涂层&#10;大容量，内部多隔层&#10;可调节肩带，轻便耐磨"></textarea>
+
+      <div class="actions">
+        <button class="btn-main" onclick="generate()">生成英文草稿</button>
+        <button class="btn-line" onclick="resetForm()">清空表单</button>
+      </div>
+      <p class="hint">先按模板生成骨架，未收录的词语会标出，需人工确认后再复制。</p>
+    </div>
+
+    <div class="card">
+      <h2>三、稿件状态</h2>
+      <table>
+        <thead>
+          <tr><th>商品</th><th>状态</th><th style="width:240px;">操作</th></tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+      <div class="empty" id="empty">暂无草稿，先在左侧录入一条。</div>
+    </div>
+  </div>
+
+  <div class="col-right">
+    <div class="card">
+      <h2>二、英文草稿预览</h2>
+      <textarea id="out" spellcheck="false">在左侧填写参数后，点“生成英文草稿”。</textarea>
+      <div class="note" id="note"></div>
+      <div class="actions">
+        <button class="btn-main" onclick="copyOut()">复制整页英文</button>
+        <button class="btn-sub" onclick="saveDraft()">保存为草稿</button>
+        <span id="copied" style="font-size:12px;color:#1f7a45;align-self:center;"></span>
+      </div>
+      <p class="hint">草稿区可以直接修改用词，改完再复制，避免把不准确的表达发给客户。</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- 词表：只做小单常见箱包/家居小件的替换 ---------- */
+var PHRASES = [
+  ["防泼水", "water-repellent"], ["可定制", "customizable"], ["可调节", "adjustable"],
+  ["大容量", "large capacity"], ["多隔层", "multi-compartment"], ["加厚", "thickened"],
+  ["防水", "water-resistant"], ["轻便", "lightweight"], ["耐磨", "wear-resistant"],
+  ["可折叠", "foldable"], ["环保", "eco-friendly"], ["手工", "handmade"],
+  ["透气", "breathable"], ["拉链", "zipper"]
+];
+
+var WORDS = [
+  ["头层牛皮", "full-grain leather"], ["真皮", "genuine leather"], ["帆布", "canvas"],
+  ["尼龙", "nylon"], ["涤纶", "polyester"], ["牛津布", "oxford fabric"], ["棉", "cotton"],
+  ["黑色", "black"], ["白色", "white"], ["棕色", "brown"], ["灰色", "grey"],
+  ["米色", "beige"], ["蓝色", "navy blue"], ["红色", "red"],
+  ["双肩包", "backpack"], ["手提包", "tote bag"], ["单肩包", "shoulder bag"],
+  ["斜挎包", "crossbody bag"], ["腰包", "waist bag"], ["电脑包", "laptop bag"],
+  ["收纳袋", "storage bag"], ["化妆包", "cosmetic pouch"],
+  ["抱枕", "cushion"], ["靠垫", "cushion"], ["杯垫", "coaster"],
+  ["毛巾", "towel"], ["水杯", "water bottle"], ["收纳盒", "storage box"],
+  ["涂层", "coating"], ["内衬", "lining"], ["隔层", "compartment"],
+  ["肩带", "shoulder strap"], ["提手", "handle"], ["五金", "hardware"],
+  ["内部", "interior"], ["侧袋", "side pocket"], ["主袋", "main compartment"]
+];
+
+/* ---------- 本地存储（不可用时退化为内存） ---------- */
+var MEM = [];
+function loadData() {
+  try {
+    var raw = localStorage.getItem("xdd_items");
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return MEM.length ? MEM : null; }
+}
+function saveData(list) {
+  MEM = list;
+  try { localStorage.setItem("xdd_items", JSON.stringify(list)); } catch (e) {}
+}
+
+/* ---------- 首次打开预置一条示例，便于演示 ---------- */
+function seed() {
+  var list = loadData();
+  if (list === null) {
+    list = [{
+      id: 1,
+      item: "帆布双肩包",
+      spec: "30×15×45cm",
+      moq: "50 pcs",
+      material: "加厚帆布",
+      selling: "加厚帆布，防水涂层\n大容量，内部多隔层\n可调节肩带，轻便耐磨",
+      status: "draft",
+      time: nowText()
+    }];
+    saveData(list);
+  }
+  return list;
+}
+
+function nowText() {
+  var d = new Date();
+  var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+  return (d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* ---------- 模板拼装 ---------- */
+function cap(s) {
+  s = (s || "").trim();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+function toEn(text, rest) {
+  var out = " " + (text || "") + " ";
+  var i;
+  /* 词表替换时前后补空格，避免英文单词黏连（如 canvasbackpack） */
+  for (i = 0; i < PHRASES.length; i++) out = out.split(PHRASES[i][0]).join(" " + PHRASES[i][1] + " ");
+  for (i = 0; i < WORDS.length; i++) out = out.split(WORDS[i][0]).join(" " + WORDS[i][1] + " ");
+  out = out
+    .replace(/[，、,]\s*/g, ", ")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([,.;])/g, "$1")
+    .trim();
+  if (rest) rest.push(out);
+  return out;
+}
+
+function hasChinese(s) {
+  return /[\u4e00-\u9fa5]/.test(s || "");
+}
+
+function build() {
+  var item = document.getElementById("f-item").value.trim();
+  var spec = document.getElementById("f-spec").value.trim();
+  var moq = document.getElementById("f-moq").value.trim();
+  var material = document.getElementById("f-material").value.trim();
+  var selling = document.getElementById("f-selling").value.trim();
+
+  if (!item) { alert("请先填写品名。"); return null; }
+
+  var rest = [];
+  var itemEn = toEn(item, rest);
+  var materialEn = toEn(material, rest);
+  var lines = selling ? selling.split(/\n+/) : [];
+  var linesEn = [];
+  for (var i = 0; i < lines.length; i++) {
+    var t = lines[i].trim();
+    if (t) linesEn.push(toEn(t, rest));
+  }
+
+  var title = cap(itemEn) + " | " + (moq || "Small Batch") + " | Ready to Ship";
+
+  var txt = "";
+  txt += "TITLE\n" + title + "\n\n";
+  txt += "SELLING POINTS\n";
+  if (linesEn.length) {
+    for (var j = 0; j < linesEn.length; j++) txt += "• " + cap(linesEn[j]) + "\n";
+  } else {
+    txt += "• Durable wholesale item\n";
+  }
+  txt += "\nSPECIFICATIONS\n";
+  if (materialEn) txt += "Material: " + cap(materialEn) + "\n";
+  if (spec) txt += "Size: " + spec + "\n";
+  if (moq) txt += "MOQ: " + moq + "\n";
+  txt += "\nPACKING & CUSTOMIZATION\nCustomized logo and packing are available for wholesale orders.\n\n";
+  txt += "Please confirm the wording above before sending it to your buyer.";
+
+  var miss = [];
+  for (var k = 0; k < rest.length; k++) {
+    if (hasChinese(rest[k])) miss.push(rest[k]);
+  }
+
+  return { text: txt, miss: miss };
+}
+
+function generate() {
+  var r = build();
+  if (!r) return;
+  document.getElementById("out").value = r.text;
+  var note = document.getElementById("note");
+  if (r.miss.length) {
+    note.style.display = "block";
+    note.textContent = "以下内容未能自动匹配英文，请手动修改：" + r.miss.join("；");
+  } else {
+    note.style.display = "none";
+  }
+}
+
+function resetForm() {
+  ["f-item", "f-spec", "f-moq", "f-material", "f-selling"].forEach(function (id) {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("out").value = "在左侧填写参数后，点“生成英文草稿”。";
+  document.getElementById("note").style.display = "none";
+}
+
+function copyOut() {
+  var out = document.getElementById("out");
+  var done = function () {
+    document.getElementById("copied").textContent = "已复制";
+    setTimeout(function () { document.getElementById("copied").textContent = ""; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out.value).then(done, function () {
+      out.select(); document.execCommand("copy"); done();
+    });
+  } else {
+    out.select(); document.execCommand("copy"); done();
+  }
+}
+
+/* ---------- 草稿保存与状态 ---------- */
+function saveDraft() {
+  var r = build();
+  if (!r) return;
+  var item = document.getElementById("f-item").value.trim();
+  var list = loadData() || [];
+  var exist = null;
+  for (var i = 0; i < list.length; i++) if (list[i].item === item) exist = list[i];
+
+  if (exist) {
+    exist.spec = document.getElementById("f-spec").value.trim();
+    exist.moq = document.getElementById("f-moq").value.trim();
+    exist.material = document.getElementById("f-material").value.trim();
+    exist.selling = document.getElementById("f-selling").value.trim();
+    exist.time = nowText();
+  } else {
+    list.unshift({
+      id: Date.now(),
+      item: item,
+      spec: document.getElementById("f-spec").value.trim(),
+      moq: document.getElementById("f-moq").value.trim(),
+      material: document.getElementById("f-material").value.trim(),
+      selling: document.getElementById("f-selling").value.trim(),
+      status: "draft",
+      time: nowText()
+    });
+  }
+  saveData(list);
+  render();
+}
+
+function setStatus(id, s) {
+  var list = loadData() || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) list[i].status = s;
+  saveData(list);
+  render();
+}
+
+function removeItem(id) {
+  var list = loadData() || [];
+  var keep = [];
+  for (var i = 0; i < list.length; i++) if (list[i].id !== id) keep.push(list[i]);
+  saveData(keep);
+  render();
+}
+
+function loadItem(id) {
+  var list = loadData() || [];
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id === id) {
+      document.getElementById("f-item").value = list[i].item;
+      document.getElementById("f-spec").value = list[i].spec;
+      document.getElementById("f-moq").value = list[i].moq || "";
+      document.getElementById("f-material").value = list[i].material;
+      document.getElementById("f-selling").value = list[i].selling;
+      generate();
+    }
+  }
+}
+
+function tagHtml(s) {
+  if (s === "sent") return '<span class="tag tag-sent">已提交</span>';
+  if (s === "back") return '<span class="tag tag-back">被退回</span>';
+  return '<span class="tag tag-draft">待提交</span>';
+}
+
+function render() {
+  var list = loadData() || [];
+  var tb = document.getElementById("list");
+  var empty = document.getElementById("empty");
+  tb.innerHTML = "";
+  if (!list.length) { empty.style.display = "block"; return; }
+  empty.style.display = "none";
+
+  for (var i = 0; i < list.length; i++) {
+    var d = list[i];
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td>' + d.item + '<br><span style="color:#9aa5b1;font-size:11.5px;">' + (d.spec || "") + ' · ' + (d.time || "") + '</span></td>' +
+      '<td>' + tagHtml(d.status) + '</td>' +
+      '<td>' +
+        '<button class="btn-line mini" onclick="loadItem(' + d.id + ')">打开</button> ' +
+        '<button class="btn-line mini" onclick="setStatus(' + d.id + ',\'sent\')">已提交</button> ' +
+        '<button class="btn-line mini" onclick="setStatus(' + d.id + ',\'back\')">退回</button> ' +
+        '<button class="btn-line mini" onclick="removeItem(' + d.id + ')">删除</button>' +
+      '</td>';
+    tb.appendChild(tr);
+  }
+}
+
+seed();
+render();
+
+/* 打开页面时自动载入最近一条草稿，避免空白界面 */
+(function () {
+  var list = loadData() || [];
+  if (list.length) loadItem(list[0].id);
+})();
+</script>
+
+</body>
+</html>
